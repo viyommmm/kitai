@@ -1,0 +1,11 @@
+{
+  "name": "KitAI",
+  "description": "A modern AI assistant website with ChatGPT/Claude style interface directly on the homepage.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

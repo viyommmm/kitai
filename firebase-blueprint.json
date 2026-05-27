@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile details including bio and stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user authentication ID" },
+        "displayName": { "type": "string", "description": "The public-facing display name of the user" },
+        "email": { "type": "string", "description": "The secure email address of the user" },
+        "photoURL": { "type": "string", "description": "Avatar image URL of the user" },
+        "title": { "type": "string", "description": "Professional title or tagline of the user" },
+        "level": { "type": "string", "description": "User's current level" },
+        "badges": { "type": "string", "description": "Comma-separated string of user badges earned" },
+        "weeklyGoal": { "type": "string", "description": "Weekly achievement goal" },
+        "quizzes": { "type": "string", "description": "Total quizzes completed" },
+        "streak": { "type": "string", "description": "Current activity streak in days" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account registration timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Comprehensive settings for UI appearance, personalized AI, voices, security and notifications",
+      "type": "object",
+      "properties": {
+        "appearance": { "type": "object", "description": "Settings for theme, dark mode, and accent colors" },
+        "personalization": { "type": "object", "description": "Tailored AI personality and chat styles" },
+        "notifications": { "type": "object", "description": "Notification preferences across channels" },
+        "voice": { "type": "object", "description": "Voice synthesizer configurations" },
+        "security": { "type": "object", "description": "Security logs and 2FA choices" },
+        "subscription": { "type": "object", "description": "User tier level and simulated billing metrics" },
+        "workspaces": { "type": "object", "description": "Personal and collaborative team settings" },
+        "apps": { "type": "object", "description": "External third-party app integrations" },
+        "isMemoriesEnabled": { "type": "boolean", "description": "Toggle to determine if conversational memory is active" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last updated" }
+      }
+    },
+    "SavedMemory": {
+      "title": "SavedMemory",
+      "description": "An individual saved system memory fact used to steer conversations and note generation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "content": { "type": "string", "description": "Core descriptive text of the memory" },
+        "category": { "type": "string", "description": "Thematic group of memory, e.g. personal, preference, career" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User custom profile documentation"
+    },
+    "/users/{userId}/settings/config": {
+      "schema": "UserSettings",
+      "description": "Detailed multi-layered preferences of a user"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": "SavedMemory",
+      "description": "Detailed conversation memory block definitions"
+    }
+  }
+}
